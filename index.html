@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>候選人戰力整備與宣傳點位調查系統</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white shadow-md py-6 px-4 mb-8">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide">候選人戰力整備與宣傳點位調查</h1>
+                <p class="text-emerald-100 text-sm mt-1">請詳實填寫，本數據將作為後續精準選戰佈局與點位熱點分析使用。</p>
+            </div>
+            <i data-lucide="award" class="w-10 h-10 text-emerald-200 hidden sm:block"></i>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 pb-24">
+        <form id="surveyForm" class="space-y-8">
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-6 border-b pb-3">
+                    <i data-lucide="user" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">基本資料</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">候選人姓名 <span class="text-red-500">*</span></label>
+                        <input type="text" required name="candidate_name" placeholder="請輸入姓名" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">參選選區 / 職稱 <span class="text-red-500">*</span></label>
+                        <input type="text" required name="constituency" placeholder="例：台北市萬華區議員、OO里長" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">黨籍 <span class="text-red-500">*</span></label>
+                        <input type="text" required name="political_party" placeholder="例：無黨籍、OO黨" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">填表人 / 聯絡窗口 <span class="text-red-500">*</span></label>
+                        <input type="text" required name="contact_person" placeholder="例：陳幕僚" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">聯絡電話 <span class="text-red-500">*</span></label>
+                        <input type="tel" required name="contact_phone" placeholder="例：0912-345-678" class="w-full rounded-lg border border-slate-200 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-6 border-b pb-3">
+                    <i data-lucide="users" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">陸軍戰力整備 (實體組織)</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-700 mb-3">1. 組織與人力規模</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">有給薪志工 (人)</label>
+                                <p class="text-[11px] text-slate-500 mb-2 leading-tight">固定薪資及固定上班</p>
+                                <input type="number" min="0" name="paid_volunteers" class="w-full bg-transparent border-b border-slate-300 focus:border-emerald-500 focus:outline-none text-lg font-semibold py-1">
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">無給薪志工 (人)</label>
+                                <p class="text-[11px] text-slate-500 mb-2 leading-tight">無支薪但每週固定可支援二天以上</p>
+                                <input type="number" min="0" name="unpaid_volunteers" class="w-full bg-transparent border-b border-slate-300 focus:border-emerald-500 focus:outline-none text-lg font-semibold py-1">
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl">
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">親友團/後援會 (人)</label>
+                                <p class="text-[11px] text-slate-500 mb-2 leading-tight">無支薪且依照個人時間不定時支援</p>
+                                <input type="number" min="0" name="supporter_club_size" class="w-full bg-transparent border-b border-slate-300 focus:border-emerald-500 focus:outline-none text-lg font-semibold py-1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-3">2. 地方頭人與里長經營</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-2">知道選區內總共有幾個里嗎？</label>
+                                <input type="number" min="0" name="total_boroughs" placeholder="請輸入里數" class="w-full sm:w-1/3 rounded-lg border border-slate-200 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50">
+                            </div>
+                            
+                            <!-- 拜訪選區內里長達2次以上 -->
+                            <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                                <div class="flex items-center justify-between w-full">
+                                    <label class="flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="has_visited_wardens" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                        <span class="font-medium text-slate-700 text-base">已拜訪選區內里長達 2 次以上</span>
+                                    </label>
+                                    <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                        <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                                    </span>
+                                </div>
+                                <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                                    <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫里別與姓名（單筆填寫，可點擊新增）：</p>
+                                    <div class="inputs-container space-y-2">
+                                        <div class="input-group flex items-start gap-2">
+                                            <input type="text" name="warden_visited[]" oninput="updateInputStatus(this)" placeholder="例：和平里 - 王大明" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                            <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                                <i data-lucide="x" class="w-5 h-5"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="addInput(this, 'warden_visited[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                        <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆里長資料
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 是否有和非現任里長之候選人達成合作意願 -->
+                            <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                                <div class="flex items-center justify-between w-full">
+                                    <label class="flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="has_non_incumbent_coop" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                        <span class="font-medium text-slate-700 text-base">有和非現任里長之候選人達成合作意願</span>
+                                    </label>
+                                    <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                        <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                                    </span>
+                                </div>
+                                <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                                    <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫里別與姓名（單筆填寫，可點擊新增）：</p>
+                                    <div class="inputs-container space-y-2">
+                                        <div class="input-group flex items-start gap-2">
+                                            <input type="text" name="warden_coop[]" oninput="updateInputStatus(this)" placeholder="例：建國里 - 李小華" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                            <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                                <i data-lucide="x" class="w-5 h-5"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="addInput(this, 'warden_coop[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                        <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆候選人資料
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">其他地方關係簡述：</label>
+                                <textarea name="local_relation_desc" rows="2" placeholder="例：多數持中立態度，有3位里長承諾積極協助..." class="w-full rounded-lg border border-slate-200 p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100" id="propaganda-section">
+                <div class="flex items-center gap-2 mb-4 border-b pb-3">
+                    <i data-lucide="map-pin" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">宣傳點位調查</h2>
+                </div>
+                
+                <p class="text-slate-500 text-sm mb-6">
+                    請勾選您目前擁有的宣傳點位類型。若勾選「有」，請在展開的欄位中填寫詳細點位地址。若同類型有多個點位，請點擊下方的「+ 新增一筆」按鈕來增加填寫欄位。
+                </p>
+
+                <div id="propaganda-container" class="space-y-4">
+                    
+                    <!-- 1. 看板 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_billboard" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">看板</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫詳細地址（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="address_billboard[]" oninput="updateInputStatus(this)" placeholder="例：中山路與中正路交叉口" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'address_billboard[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆看板
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. 布條 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_banner" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">布條</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫詳細地址（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="address_banner[]" oninput="updateInputStatus(this)" placeholder="例：和平街20號前欄杆" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'address_banner[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆布條
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 海報 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_poster" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">海報</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫張貼地點（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="address_poster[]" oninput="updateInputStatus(this)" placeholder="例：里民活動中心佈告欄" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'address_poster[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆海報
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. 友善合作店家 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_friendly_shop" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">友善合作店家（面紙鋪張點）</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫店家名稱與地址（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="address_friendly_shop[]" oninput="updateInputStatus(this)" placeholder="例：陳記小吃店 (中正路100號)" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'address_friendly_shop[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一家店
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. 固定拜票路口/市場 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_fixed_location" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">固定拜票路口/市場</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫路口或市場名稱（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="address_fixed_location[]" oninput="updateInputStatus(this)" placeholder="例：火車站前十字路口" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'address_fixed_location[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一個路口/市場
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. 其他 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_other" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">其他</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫其他宣傳方式與說明（可點擊新增多筆）：</p>
+                            <div class="inputs-container space-y-3">
+                                <div class="input-group bg-white p-3 rounded-lg border border-slate-200 relative pr-10">
+                                    <button type="button" onclick="removeInput(this)" class="absolute top-3 right-2 p-1 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                    <div class="mb-2">
+                                        <input type="text" name="other_type_name[]" oninput="updateInputStatus(this)" placeholder="宣傳類型命名 (例：宣傳車)" class="w-full rounded border border-slate-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50">
+                                    </div>
+                                    <div>
+                                        <input type="text" name="address_other[]" oninput="updateInputStatus(this)" placeholder="詳細路線或說明..." class="w-full rounded border border-slate-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addOtherInput(this)" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆其他宣傳
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 檔案上傳區塊 (新增) -->
+                <div class="mt-8 p-5 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+                    <div class="flex items-center gap-2 mb-2">
+                        <i data-lucide="upload-cloud" class="text-emerald-600 w-5 h-5"></i>
+                        <h3 class="text-sm font-semibold text-slate-700">已有整理好的點位清單？(選填)</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-4">如果您已經有統整好的 Excel 或 Word 檔案，可直接在此上傳，免去手動逐筆填寫的麻煩。</p>
+                    
+                    <input type="file" id="fileUpload" accept=".xlsx,.xls,.csv,.doc,.docx,.pdf" class="block w-full text-sm text-slate-500 
+                        file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 
+                        file:text-sm file:font-semibold file:bg-emerald-100 file:text-emerald-700 
+                        hover:file:bg-emerald-200 cursor-pointer transition">
+                    <p class="text-xs text-red-500 mt-2">* 檔案大小請控制在 5MB 以內</p>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100" id="route-section">
+                <div class="flex items-center gap-2 mb-4 border-b pb-3">
+                    <i data-lucide="route" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">熱點路線規劃</h2>
+                </div>
+                
+                <p class="text-slate-500 text-sm mb-6">
+                    請勾選您目前已規劃或固定的熱點路線類型。若勾選「有」，請填寫詳細路線範圍與時段。可點擊「+ 新增一筆」增加多條路線。
+                </p>
+
+                <div id="route-container" class="space-y-4">
+                    
+                    
+                    <!-- 1. 垃圾車路線 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_garbage_truck" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">垃圾車路線</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫路線名稱或時段（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="route_garbage_truck[]" oninput="updateInputStatus(this)" placeholder="例：和平里垃圾車路線 (19:00-20:00)" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'route_garbage_truck[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆垃圾車路線
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. 一般掃街路線 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_street_sweep" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">一般掃街路線</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫路線與範圍（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="route_street_sweep[]" oninput="updateInputStatus(this)" placeholder="例：中山路-中正路-文化路沿線" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'route_street_sweep[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆掃街路線
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 菜市場拜票路線 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_traditional_market" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">菜市場拜票路線</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫市場名稱及時段（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="route_traditional_market[]" oninput="updateInputStatus(this)" placeholder="例：建國早市 (每日 08:00-10:00)" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'route_traditional_market[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆菜市場路線
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. 商圈/夜市拜票路線 -->
+                    <div class="propaganda-item bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-3 transition-all">
+                        <div class="flex items-center justify-between w-full">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" name="has_market_sweep" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 point-checkbox" onchange="togglePointInput(this)">
+                                <span class="font-medium text-slate-700 text-base">商圈/夜市拜票路線</span>
+                            </label>
+                            <span class="status-badge hidden flex items-center gap-1 text-xs font-medium text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">
+                                <i data-lucide="check" class="w-3 h-3"></i> 已填寫說明
+                            </span>
+                        </div>
+                        <div class="w-full point-details hidden opacity-0 transition-opacity duration-300">
+                            <p class="text-xs text-emerald-600 mb-2 font-medium">✨ 請填寫商圈/夜市名稱及時段（單筆填寫，可點擊新增）：</p>
+                            <div class="inputs-container space-y-2">
+                                <div class="input-group flex items-start gap-2">
+                                    <input type="text" name="route_market_sweep[]" oninput="updateInputStatus(this)" placeholder="例：站前商圈 (週六下午)" class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                    <button type="button" onclick="removeInput(this)" class="p-2 text-slate-400 hover:text-red-500 transition-colors" title="清除">
+                                        <i data-lucide="x" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="addInput(this, 'route_market_sweep[]')" class="mt-3 text-sm text-emerald-600 font-medium flex items-center gap-1 hover:text-emerald-700 transition bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100 hover:bg-emerald-100 w-fit">
+                                <i data-lucide="plus" class="w-4 h-4"></i> 新增一筆商圈路線
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-6 border-b pb-3">
+                    <i data-lucide="send" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">空軍與社群經營</h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-700 mb-3">1. 個人經營平台 (請填入網址，無則免填)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex rounded-lg shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-slate-500 text-sm">FB</span>
+                                <input type="url" name="url_facebook" placeholder="粉絲專頁網址" class="flex-1 rounded-r-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                            <div class="flex rounded-lg shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-slate-500 text-sm">IG</span>
+                                <input type="url" name="url_instagram" placeholder="IG帳號網址" class="flex-1 rounded-r-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                            <div class="flex rounded-lg shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-slate-500 text-sm">YT</span>
+                                <input type="url" name="url_youtube" placeholder="YouTube頻道網址" class="flex-1 rounded-r-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                            <div class="flex rounded-lg shadow-sm">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-slate-200 bg-slate-50 text-slate-500 text-sm">Threads</span>
+                                <input type="url" name="url_threads" placeholder="Threads帳號網址" class="flex-1 rounded-r-lg border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-sm font-semibold text-slate-700 mb-3">2. LINE 組織擴散</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">自有LINE群組人數：</label>
+                                <input type="number" min="0" name="own_line_members" placeholder="例：150人" class="w-full rounded-lg border border-slate-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">加入地方既有LINE群組數/總估計人數：</label>
+                                <input type="text" name="local_line_groups" placeholder="例：已加5個群，覆蓋約1200人" class="w-full rounded-lg border border-slate-200 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                <div class="flex items-center gap-2 mb-6 border-b pb-3">
+                    <i data-lucide="help-circle" class="text-emerald-600 w-6 h-6"></i>
+                    <h2 class="text-lg font-bold text-slate-800">後勤需求與建議事項</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-2">需要哪些具體後勤支援？ (可複選)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 p-3 bg-slate-50 rounded-lg cursor-pointer hover:bg-slate-100">
+                                <input type="checkbox" name="support_needs" value="共同造勢活動說明會" class="rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm">共同造勢活動 / 說明會協辦</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 bg-slate-50 rounded-lg cursor-pointer hover:bg-slate-100">
+                                <input type="checkbox" name="support_needs" value="文宣美編公版" class="rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm">公版宣傳文宣 / 視覺排版支援</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 bg-slate-50 rounded-lg cursor-pointer hover:bg-slate-100">
+                                <input type="checkbox" name="support_needs" value="社群廣告投放指導" class="rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm">網路廣告投放 / 輿情觀測支援</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 bg-slate-50 rounded-lg cursor-pointer hover:bg-slate-100">
+                                <input type="checkbox" name="support_needs" value="競選小物資源發放" class="rounded text-emerald-600 focus:ring-emerald-500">
+                                <span class="text-sm">總部面紙、摺頁等配發支援</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">其他補充意見：</label>
+                        <textarea name="other_comments" rows="3" placeholder="請填寫任何需要補充說明的事情..." class="w-full rounded-lg border border-slate-200 p-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div class="flex justify-end">
+                <button type="submit" id="submitBtn" class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:from-emerald-700 hover:to-teal-700 transition duration-200 flex items-center gap-2 text-lg">
+                    <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    <span>送出整備報表</span>
+                </button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlert" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-xl transform scale-95 transition-transform duration-300" id="customAlertBox">
+            <div class="flex items-center gap-3 mb-4 text-emerald-600">
+                <i data-lucide="check-circle" class="w-8 h-8"></i>
+                <h3 class="text-xl font-bold text-slate-800">資料送出成功</h3>
+            </div>
+            <p id="customAlertMessage" class="text-slate-600 mb-6 whitespace-pre-line leading-relaxed"></p>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeAlert()" class="bg-emerald-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-emerald-700 transition duration-200">
+                    確定
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Lucide 圖標
+        lucide.createIcons();
+
+        // Apps Script 現有 Web App 網址
+        // 若你另外建立全新的部署，請改成新的 /exec 網址。
+        const GOOGLE_SCRIPT_URL =
+            'https://script.google.com/macros/s/AKfycbwKERjUOMTQaenFp42kqCV4yEPvY9ZB8x9xZxIuMqoKsTK2IcPRD-6JyUm_HRlwVabfYQ/exec';
+
+        const MAX_FILE_SIZE = 5 * 1024 * 1024;
+        const ALLOWED_EXTENSIONS = ['xlsx', 'xls', 'csv', 'doc', 'docx', 'pdf'];
+
+        // 檢查並更新輸入狀態標籤
+        function updateInputStatus(element) {
+            const container = element.closest('.propaganda-item');
+
+            if (!container) {
+                return;
+            }
+
+            const statusBadge = container.querySelector('.status-badge');
+
+            if (!statusBadge) {
+                return;
+            }
+
+            const inputs = container.querySelectorAll(
+                'input[type="text"], input[type="url"]'
+            );
+
+            let hasValue = false;
+
+            inputs.forEach(input => {
+                if (input.value.trim().length > 0) {
+                    hasValue = true;
+                }
+            });
+
+            statusBadge.classList.toggle('hidden', !hasValue);
+        }
+
+        // 動態新增一般單行輸入框
+        function addInput(btn, nameAttr) {
+            const container = btn.previousElementSibling;
+
+            let placeholder = '請輸入詳細地址或說明';
+
+            if (nameAttr.includes('billboard')) {
+                placeholder = '例：中山路與中正路交叉口';
+            } else if (nameAttr.includes('banner')) {
+                placeholder = '例：和平街20號前欄杆';
+            } else if (nameAttr.includes('poster')) {
+                placeholder = '例：里民活動中心佈告欄';
+            } else if (nameAttr.includes('friendly_shop')) {
+                placeholder = '例：陳記小吃店 (中正路100號)';
+            } else if (nameAttr.includes('fixed_location')) {
+                placeholder = '例：火車站前十字路口';
+            } else if (nameAttr.includes('garbage_truck')) {
+                placeholder = '例：和平里垃圾車路線 (19:00-20:00)';
+            } else if (nameAttr.includes('street_sweep')) {
+                placeholder = '例：中山路-中正路-文化路沿線';
+            } else if (nameAttr.includes('traditional_market')) {
+                placeholder = '例：建國早市 (每日 08:00-10:00)';
+            } else if (nameAttr.includes('market_sweep')) {
+                placeholder = '例：站前商圈 (週六下午)';
+            } else if (nameAttr.includes('warden_visited')) {
+                placeholder = '例：和平里 - 王大明';
+            } else if (nameAttr.includes('warden_coop')) {
+                placeholder = '例：建國里 - 李小華';
+            }
+
+            const newGroup = document.createElement('div');
+            newGroup.className = 'input-group flex items-start gap-2 mt-2';
+
+            newGroup.innerHTML = `
+                <input
+                    type="text"
+                    name="${nameAttr}"
+                    oninput="updateInputStatus(this)"
+                    placeholder="${placeholder}"
+                    class="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"
+                >
+                <button
+                    type="button"
+                    onclick="removeInput(this)"
+                    class="p-2 text-slate-400 hover:text-red-500 transition-colors"
+                    title="清除"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            `;
+
+            container.appendChild(newGroup);
+            lucide.createIcons();
+        }
+
+        // 動態新增「其他」類型的雙行輸入框
+        function addOtherInput(btn) {
+            const container = btn.previousElementSibling;
+            const newGroup = document.createElement('div');
+
+            newGroup.className =
+                'input-group bg-white p-3 rounded-lg border border-slate-200 relative pr-10 mt-3';
+
+            newGroup.innerHTML = `
+                <button
+                    type="button"
+                    onclick="removeInput(this)"
+                    class="absolute top-3 right-2 p-1 text-slate-400 hover:text-red-500 transition-colors"
+                    title="清除"
+                >
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="mb-2">
+                    <input
+                        type="text"
+                        name="other_type_name[]"
+                        oninput="updateInputStatus(this)"
+                        placeholder="宣傳類型命名 (例：宣傳車)"
+                        class="w-full rounded border border-slate-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50"
+                    >
+                </div>
+                <div>
+                    <input
+                        type="text"
+                        name="address_other[]"
+                        oninput="updateInputStatus(this)"
+                        placeholder="詳細路線或說明..."
+                        class="w-full rounded border border-slate-200 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-slate-50"
+                    >
+                </div>
+            `;
+
+            container.appendChild(newGroup);
+            lucide.createIcons();
+        }
+
+        // 移除單一輸入框群組
+        function removeInput(btn) {
+            const group = btn.closest('.input-group');
+            const inputsContainer = group.closest('.inputs-container');
+
+            if (inputsContainer.querySelectorAll('.input-group').length > 1) {
+                group.remove();
+            } else {
+                group.querySelectorAll('input').forEach(input => {
+                    input.value = '';
+                });
+            }
+
+            updateInputStatus(inputsContainer);
+        }
+
+        // 切換點位輸入框的顯示狀態
+        function togglePointInput(checkbox) {
+            const container = checkbox.closest('.propaganda-item');
+            const details = container.querySelector('.point-details');
+
+            if (!details) {
+                return;
+            }
+
+            if (checkbox.checked) {
+                details.classList.remove('hidden');
+
+                setTimeout(() => {
+                    details.classList.remove('opacity-0');
+                }, 10);
+
+                container.classList.add(
+                    'bg-emerald-50/30',
+                    'border-emerald-200'
+                );
+
+                container.classList.remove(
+                    'bg-slate-50',
+                    'border-slate-100'
+                );
+
+                return;
+            }
+
+            details.classList.add('opacity-0');
+
+            container.classList.remove(
+                'bg-emerald-50/30',
+                'border-emerald-200'
+            );
+
+            container.classList.add(
+                'bg-slate-50',
+                'border-slate-100'
+            );
+
+            setTimeout(() => {
+                details.classList.add('hidden');
+            }, 300);
+
+            const inputsContainer = container.querySelector('.inputs-container');
+
+            if (inputsContainer) {
+                const groups = inputsContainer.querySelectorAll('.input-group');
+
+                if (groups.length > 0) {
+                    groups[0].querySelectorAll('input').forEach(input => {
+                        input.value = '';
+                    });
+
+                    for (let index = 1; index < groups.length; index += 1) {
+                        groups[index].remove();
+                    }
+                }
+            }
+
+            updateInputStatus(container);
+        }
+
+        // 自訂成功提示框
+        function showAlert(message) {
+            const modal = document.getElementById('customAlert');
+            const alertBox = document.getElementById('customAlertBox');
+
+            document.getElementById('customAlertMessage').textContent = message;
+
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+
+            modal.classList.remove('opacity-0');
+            alertBox.classList.remove('scale-95');
+        }
+
+        function closeAlert() {
+            const modal = document.getElementById('customAlert');
+            const alertBox = document.getElementById('customAlertBox');
+
+            modal.classList.add('opacity-0');
+            alertBox.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 必填檢查防呆
+        document
+            .getElementById('submitBtn')
+            .addEventListener('click', function () {
+                const form = document.getElementById('surveyForm');
+
+                if (!form.checkValidity()) {
+                    alert(
+                        '⚠️ 無法送出：\n' +
+                        '請確認「基本資料」中帶有紅色星號（*）的必填欄位都已填寫。'
+                    );
+                }
+            });
+
+        document
+            .getElementById('surveyForm')
+            .addEventListener('submit', handleSubmit);
+
+        async function handleSubmit(event) {
+            event.preventDefault();
+
+            const form = event.currentTarget;
+            const submitBtn = document.getElementById('submitBtn');
+
+            setSubmittingState(submitBtn, true);
+
+            try {
+                const formDataObject = collectFormData(form);
+                const filePayload = await collectFileData();
+                const finalPayload = {
+                    formData: formDataObject,
+                    fileData: filePayload
+                };
+
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(finalPayload),
+                    redirect: 'follow'
+                });
+
+                const rawText = await response.text();
+
+                console.log('Apps Script HTTP status:', response.status);
+                console.log('Apps Script raw response:', rawText);
+
+                let result;
+
+                try {
+                    result = JSON.parse(rawText);
+                } catch (parseError) {
+                    throw new Error(
+                        'Apps Script 沒有回傳正確的 JSON。\n' +
+                        '原始回應：' +
+                        rawText.slice(0, 400)
+                    );
+                }
+
+                if (
+                    result.status !== 'success' &&
+                    result.result !== 'success'
+                ) {
+                    throw new Error(
+                        result.message || 'Apps Script 回傳未知錯誤。'
+                    );
+                }
+
+                let successMessage =
+                    `✅ 已成功將「${formDataObject.candidate_name}」的資料寫入 Google 試算表！`;
+
+                if (filePayload) {
+                    successMessage +=
+                        '\n\n附件也已備份至 Google Drive。';
+                }
+
+                if (result.submissionId) {
+                    successMessage +=
+                        `\n\n送件編號：${result.submissionId}`;
+                }
+
+                showAlert(successMessage);
+
+                form.reset();
+                resetDynamicSections();
+
+            } catch (error) {
+                console.error('完整錯誤：', error);
+
+                alert(
+                    '⚠️ 資料傳送失敗！\n\n' +
+                    (error && error.message
+                        ? error.message
+                        : String(error)) +
+                    '\n\n請按 F12 開啟 Console 查看完整資訊。'
+                );
+
+            } finally {
+                setSubmittingState(submitBtn, false);
+            }
+        }
+
+        function collectFormData(form) {
+            const browserFormData = new FormData(form);
+
+            const dataObject = {
+                support_needs: [],
+                selected_items: [],
+                propaganda_points: {}
+            };
+
+            browserFormData.forEach((value, key) => {
+                if (key === 'support_needs') {
+                    dataObject.support_needs.push(value);
+                    return;
+                }
+
+                if (
+                    key.startsWith('has_') ||
+                    key.startsWith('address_') ||
+                    key.startsWith('other_type_name') ||
+                    key.startsWith('route_') ||
+                    key.startsWith('warden_')
+                ) {
+                    return;
+                }
+
+                dataObject[key] = String(value);
+            });
+
+            document
+                .querySelectorAll('.propaganda-item')
+                .forEach(item => {
+                    const checkbox = item.querySelector('.point-checkbox');
+
+                    if (!checkbox || !checkbox.checked) {
+                        return;
+                    }
+
+                    const labelElement = checkbox.nextElementSibling;
+                    const typeName = labelElement
+                        ? labelElement.textContent.trim()
+                        : checkbox.name;
+
+                    dataObject.selected_items.push(typeName);
+
+                    if (typeName === '其他') {
+                        const otherList = [];
+
+                        item.querySelectorAll('.input-group').forEach(group => {
+                            const nameInput = group.querySelector(
+                                'input[name="other_type_name[]"]'
+                            );
+
+                            const descInput = group.querySelector(
+                                'input[name="address_other[]"]'
+                            );
+
+                            const nameValue = nameInput
+                                ? nameInput.value.trim()
+                                : '';
+
+                            const descriptionValue = descInput
+                                ? descInput.value.trim()
+                                : '';
+
+                            if (nameValue || descriptionValue) {
+                                otherList.push(
+                                    `${nameValue || '未命名'}：${descriptionValue}`
+                                );
+                            }
+                        });
+
+                        if (otherList.length > 0) {
+                            dataObject.propaganda_points[typeName] = otherList;
+                        }
+
+                        return;
+                    }
+
+                    const values = [];
+
+                    item
+                        .querySelectorAll(
+                            'input[type="text"], input[type="url"]'
+                        )
+                        .forEach(input => {
+                            const value = input.value.trim();
+
+                            if (value) {
+                                values.push(value);
+                            }
+                        });
+
+                    if (values.length > 0) {
+                        dataObject.propaganda_points[typeName] = values;
+                    }
+                });
+
+            return dataObject;
+        }
+
+        async function collectFileData() {
+            const fileInput = document.getElementById('fileUpload');
+
+            if (
+                !fileInput ||
+                !fileInput.files ||
+                fileInput.files.length === 0
+            ) {
+                return null;
+            }
+
+            const file = fileInput.files[0];
+            const extension = getFileExtension(file.name);
+
+            if (!ALLOWED_EXTENSIONS.includes(extension)) {
+                throw new Error(
+                    '不支援此檔案格式，只接受：' +
+                    ALLOWED_EXTENSIONS.join(', ')
+                );
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+                throw new Error('檔案超過 5MB，請縮小後重新上傳。');
+            }
+
+            const base64Data = await readFileAsBase64(file);
+
+            return {
+                name: file.name,
+                mimetype:
+                    file.type || getMimeTypeByExtension(extension),
+                size: file.size,
+                data: base64Data
+            };
+        }
+
+        function readFileAsBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+
+                reader.onload = event => {
+                    const result = String(event.target.result || '');
+                    const commaIndex = result.indexOf(',');
+
+                    if (commaIndex === -1) {
+                        reject(new Error('附件轉碼失敗。'));
+                        return;
+                    }
+
+                    resolve(result.slice(commaIndex + 1));
+                };
+
+                reader.onerror = () => {
+                    reject(new Error('讀取附件失敗，請重新選擇檔案。'));
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function getFileExtension(fileName) {
+            const parts = String(fileName).toLowerCase().split('.');
+            return parts.length > 1 ? parts.pop() : '';
+        }
+
+        function getMimeTypeByExtension(extension) {
+            const mimeMap = {
+                xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                xls: 'application/vnd.ms-excel',
+                csv: 'text/csv',
+                doc: 'application/msword',
+                docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                pdf: 'application/pdf'
+            };
+
+            return mimeMap[extension] || 'application/octet-stream';
+        }
+
+        function setSubmittingState(button, isSubmitting) {
+            button.disabled = isSubmitting;
+
+            button.classList.toggle('opacity-75', isSubmitting);
+            button.classList.toggle('cursor-not-allowed', isSubmitting);
+
+            if (isSubmitting) {
+                button.innerHTML =
+                    '<i data-lucide="loader-2" class="animate-spin w-5 h-5"></i>' +
+                    '<span>檔案與資料傳送中...</span>';
+            } else {
+                button.innerHTML =
+                    '<i data-lucide="check-circle-2" class="w-5 h-5"></i>' +
+                    '<span>送出整備報表</span>';
+            }
+
+            lucide.createIcons();
+        }
+
+        function resetDynamicSections() {
+            document
+                .querySelectorAll('.propaganda-item')
+                .forEach(container => {
+                    const details = container.querySelector('.point-details');
+                    const badge = container.querySelector('.status-badge');
+                    const inputsContainer = container.querySelector(
+                        '.inputs-container'
+                    );
+
+                    container.classList.remove(
+                        'bg-emerald-50/30',
+                        'border-emerald-200'
+                    );
+
+                    container.classList.add(
+                        'bg-slate-50',
+                        'border-slate-100'
+                    );
+
+                    if (details) {
+                        details.classList.add('hidden', 'opacity-0');
+                    }
+
+                    if (badge) {
+                        badge.classList.add('hidden');
+                    }
+
+                    if (inputsContainer) {
+                        const groups = inputsContainer.querySelectorAll(
+                            '.input-group'
+                        );
+
+                        groups.forEach((group, index) => {
+                            if (index === 0) {
+                                group.querySelectorAll('input').forEach(input => {
+                                    input.value = '';
+                                });
+                            } else {
+                                group.remove();
+                            }
+                        });
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
