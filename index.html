@@ -345,7 +345,7 @@
                         file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 
                         file:text-sm file:font-semibold file:bg-emerald-100 file:text-emerald-700 
                         hover:file:bg-emerald-200 cursor-pointer transition">
-                    <p class="text-xs text-red-500 mt-2">* 檔案大小請控制在 5MB 以內</p>
+                    <p class="text-xs text-red-500 mt-2">* 檔案大小請控制在 15MB 以內</p>
                 </div>
             </section>
 
@@ -588,7 +588,7 @@
         const GOOGLE_SCRIPT_URL =
             'https://script.google.com/macros/s/AKfycbwKERjUOMTQaenFp42kqCV4yEPvY9ZB8x9xZxIuMqoKsTK2IcPRD-6JyUm_HRlwVabfYQ/exec';
 
-        const MAX_FILE_SIZE = 5 * 1024 * 1024;
+        const MAX_FILE_SIZE = 15 * 1024 * 1024;
         const ALLOWED_EXTENSIONS = ['xlsx', 'xls', 'csv', 'doc', 'docx', 'pdf'];
 
         // 檢查並更新輸入狀態標籤
@@ -1047,7 +1047,7 @@
             }
 
             if (file.size > MAX_FILE_SIZE) {
-                throw new Error('檔案超過 5MB，請縮小後重新上傳。');
+                throw new Error('檔案超過 15MB，請縮小後重新上傳。');
             }
 
             const base64Data = await readFileAsBase64(file);
